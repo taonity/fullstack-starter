@@ -1,5 +1,16 @@
 # AGENTS.md
 
+## Decision history and documentation
+
+- Read the titles/indexes in [upstream history](docs/DECISION_HISTORY_UPSTREAM.md) and [local history](docs/DECISION_HISTORY_LOCAL.md), then read records relevant to the task. Upstream history explains the starter's foundational choices; local history explains this application's business requirements and related product/technical decisions.
+- Record only durable, consequential decisions whose rationale future developers cannot safely recover from the code or existing guides. Consider whether a record belongs in every fork. Routine UI adjustments, one-off preferences, session progress, test logs, and implementation summaries belong in issues/PRs, not these histories. Empty histories are valid.
+- Maintain upstream records in the starter's source repository. In a fork, treat that file as an imported snapshot; put business decisions and deliberate local deviations in the local file. Commit local history with the fork so its team can use it; it is not machine-local memory. Initialize it once and exclude it from recurring upstream documentation imports.
+- Import upstream history only as part of an authorized source update. Record the source repository, path, immutable commit, and import date as described in that file. Compare changed upstream decisions with accepted local decisions; preserve local records and flag conflicts. An upstream import does not automatically revoke a local decision or authorize unrelated code changes. No background synchronization is implied by these files.
+- Give records stable IDs (`UP-0001` or `LOCAL-0001`), status, date, scope, evidence, context, decision, and consequences. Link available issues, PRs, commits, or short scoped user quotations. Use only accessible evidence; distinguish explicit developer intent from agent interpretation and never imply knowledge of other chats.
+- Use `Accepted` for explicit developer decisions or reviewed agreements, `Proposed` for unconfirmed interpretations/experiments, `Rejected` for declined proposals, and `Superseded` for replaced decisions. Implementation, tests, silence, or permission to try an idea does not establish acceptance. Recording an already authorized decision adds no approval gate.
+- Preserve accepted/rejected rationale. Append a new record for a substantive change, link replacements in both directions, and update the earlier status in the same owned history. Record a fork's exception as a local deviation referencing the upstream ID and source commit; do not mark the source's decision superseded merely because a fork differs. Correct factual mistakes with dated notes and keep indexes accurate.
+- Apply decisions within their stated scope and the applicable instruction hierarchy. Accepted local exceptions describe the fork's intended behavior; reconcile discrepancies with current guides/code during relevant work. Follow current explicit user directions and ask only about consequential unresolved ambiguity. Keep existing guides stable but accurate when authorized changes affect them; history does not replace current instructions, API references, or runbooks. Include relevant documentation changes in the normal diff/review and handoff.
+
 ## Architecture
 
 Multi-project Gradle monorepo (Spring Boot 4 / Kotlin backend + Next.js TypeScript frontend).
