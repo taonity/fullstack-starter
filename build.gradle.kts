@@ -1,9 +1,9 @@
 plugins {
-    kotlin("jvm") version "2.3.21" apply false
-    kotlin("plugin.jpa") version "2.3.21" apply false
-    kotlin("plugin.spring") version "2.3.21" apply false
-    id("org.springframework.boot") version "4.0.6" apply false
-    id("com.google.cloud.tools.jib") version "3.5.4" apply false
+    kotlin("jvm") version "2.5.0" apply false
+    kotlin("plugin.jpa") version "2.5.0" apply false
+    kotlin("plugin.spring") version "2.5.0" apply false
+    id("org.springframework.boot") version "4.2.0" apply false
+    id("com.google.cloud.tools.jib") version "3.5.5" apply false
 }
 
 fun gitOutput(vararg arguments: String): String = providers.exec {
